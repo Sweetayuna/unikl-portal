@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniKL MIIT Club Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════ LOGIN PAGE -->
+<div id="page-login" class="page active">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo"><i class="ti ti-calendar-event"></i></div>
+      <h1 class="auth-title">UniKL MIIT Club Portal</h1>
+      <p class="auth-sub">Student Club Event Management System</p>
+      <div id="login-alert" class="alert hidden"></div>
+      <div class="field">
+        <label>Student / Staff ID</label>
+        <input type="text" id="login-id" placeholder="e.g. 52213000001" autocomplete="username">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button class="btn btn-primary btn-full" onclick="doLogin()">
+        <i class="ti ti-login"></i> Sign In
+      </button>
+      <div class="divider"><span>or</span></div>
+      <button class="btn btn-outline btn-full" onclick="showPage('register')">
+        <i class="ti ti-user-plus"></i> Create New Account
+      </button>
+      <p class="hint">
+        Student: <strong>52213000001</strong> &nbsp;|&nbsp;
+        Lecturer: <strong>LEC00235</strong> &nbsp;|&nbsp;
+        Admin: <strong>52222224004</strong><br>
+        Password for all: <strong>password123</strong>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ REGISTER PAGE -->
+<div id="page-register" class="page">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo"><i class="ti ti-user-plus"></i></div>
+      <h1 class="auth-title">Create Account</h1>
+      <p class="auth-sub">Register as a new club member</p>
+      <div id="register-alert" class="alert hidden"></div>
+      <div class="field-row">
+        <div class="field"><label>Full Name</label><input type="text" id="reg-name" placeholder="Ahmad Bin Ali"></div>
+        <div class="field"><label>Student ID</label><input type="text" id="reg-id" placeholder="52213XXXXXXX"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Email</label><input type="email" id="reg-email" placeholder="email@student.unikl.edu.my"></div>
+        <div class="field"><label>Phone</label><input type="text" id="reg-phone" placeholder="+60 1X-XXX XXXX"></div>
+      </div>
+      <div class="field">
+        <label>Programme</label>
+        <select id="reg-programme">
+          <option>Bachelor of IT (Hons)</option>
+          <option>Bachelor of CS (Hons)</option>
+          <option>Bachelor of SE (Hons)</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Password</label><input type="password" id="reg-pass" placeholder="Min. 6 characters"></div>
+        <div class="field"><label>Confirm Password</label><input type="password" id="reg-pass2" placeholder="Repeat password"></div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="doRegister()">
+        <i class="ti ti-check"></i> Create Account
+      </button>
+      <div class="divider"><span>or</span></div>
+      <button class="btn btn-outline btn-full" onclick="showPage('login')">
+        <i class="ti ti-arrow-left"></i> Back to Sign In
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ DASHBOARD -->
+<div id="page-dashboard" class="page">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <i class="ti ti-calendar-event"></i>
+      <span>UniKL MIIT Club Portal</span>
+    </div>
+    <div class="topbar-user">
+      <span id="top-role" class="role-badge"></span>
+      <span id="top-name"></span>
+      <div class="avatar" id="top-avatar"></div>
+      <button class="btn btn-outline btn-sm" onclick="doLogout()">
+        <i class="ti ti-logout"></i> Sign out
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="main-sidebar"></nav>
+
+    <main class="main" id="main-content">
+
+      <!-- ═══ STUDENT: HOME ═══ -->
+      <div id="tab-home" class="tab" data-roles="student">
+        <h2>Welcome back, <span id="dash-name">Member</span>!</h2>
+        <p class="sub" id="dash-sub">Club Member · — · Last login: Today, 09:14 AM</p>
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-n" id="m-pending">1</div>
+            <div class="metric-l">Pending Registrations</div>
+          </div>
+          <div class="metric">
+            <div class="metric-n" id="m-upcoming">0</div>
+            <div class="metric-l">Upcoming Events</div>
+          </div>
+          <div class="metric">
+            <div class="metric-n" id="m-attended">0</div>
+            <div class="metric-l">Total Attended</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Upcoming Events</div>
+          <div id="student-home-events"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">My Registrations</div>
+          <div id="student-my-registrations"></div>
+        </div>
+      </div>
+
+      <!-- ═══ STUDENT: EVENT REGISTRATION ═══ -->
+      <div id="tab-events" class="tab hidden" data-roles="student">
+        <h2>Event Registration</h2>
+        <p class="sub">Browse and register for upcoming club events</p>
+
+        <div class="steps">
+          <div class="step active" id="step-indicator-1">1. Select Event</div>
+          <div class="step" id="step-indicator-2">2. Confirm Details</div>
+          <div class="step" id="step-indicator-3">3. Submit</div>
+        </div>
+
+        <div id="step1">
+          <div class="card">
+            <div class="card-title">Available Events</div>
+            <div id="student-events-list"></div>
+          </div>
+        </div>
+
+        <div id="step2" class="hidden">
+          <div class="card">
+            <div class="card-title">Confirm Registration</div>
+            <div class="info-grid">
+              <div class="info-item"><label>Event</label><div id="sel-event-name">—</div></div>
+              <div class="info-item"><label>Event Code</label><div id="sel-event-code">—</div></div>
+            </div>
+            <div class="reg-total">
+              <div>Registration fee</div>
+              <div class="total-num">RM 0.00</div>
+              <div>Payment will be collected at the event venue.</div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" onclick="goStep(3)"><i class="ti ti-arrow-right"></i> Continue</button>
+              <button class="btn btn-outline" onclick="goStep(1)"><i class="ti ti-arrow-left"></i> Back</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="step3" class="hidden">
+          <div class="card">
+            <div class="card-title">Declaration &amp; Submit</div>
+            <p class="declaration">
+              I confirm that the information provided is accurate. I agree to abide by the club's
+              code of conduct and understand that my registration is subject to approval by the
+              event committee.
+            </p>
+            <label class="checkbox-label">
+              <input type="checkbox" id="agree"> I agree to the terms and conditions
+            </label>
+            <div id="reg-success" class="alert success hidden" style="margin-top:14px">
+              ✓ Registration submitted successfully! You will receive a confirmation email shortly.
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" onclick="submitReg()"><i class="ti ti-check"></i> Submit Registration</button>
+              <button class="btn btn-outline" onclick="goStep(2)"><i class="ti ti-arrow-left"></i> Back</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ LECTURER: DASHBOARD ═══ -->
+      <div id="tab-lect-home" class="tab hidden" data-roles="lecturer">
+        <h2>Advisor Dashboard</h2>
+        <p class="sub" id="lect-dash-sub">Club Advisor · — · Overview of your assigned events</p>
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-n" id="lect-m-pending">0</div>
+            <div class="metric-l">Pending Approvals</div>
+          </div>
+          <div class="metric">
+            <div class="metric-n" id="lect-m-events">0</div>
+            <div class="metric-l">Events Advising</div>
+          </div>
+          <div class="metric">
+            <div class="metric-n" id="lect-m-students">0</div>
+            <div class="metric-l">Registered Students</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">My Assigned Events</div>
+          <div id="lect-event-list"></div>
+        </div>
+      </div>
+
+      <!-- ═══ LECTURER: APPROVALS ═══ -->
+      <div id="tab-approvals" class="tab hidden" data-roles="lecturer">
+        <h2>Registration Approvals</h2>
+        <p class="sub">Review and approve student registrations for your events</p>
+        <div id="lect-approvals-alert" class="alert hidden"></div>
+        <div class="card">
+          <div class="card-title">Pending Registrations</div>
+          <div id="lect-approvals-list"></div>
+        </div>
+      </div>
+
+      <!-- ═══ LECTURER: MY EVENTS ═══ -->
+      <div id="tab-lect-events" class="tab hidden" data-roles="lecturer">
+        <h2>My Events</h2>
+        <p class="sub">Events you are advising — view attendees and status</p>
+        <div class="card">
+          <div class="card-title">Event Details &amp; Attendees</div>
+          <div id="lect-events-detail"></div>
+        </div>
+      </div>
+
+      <!-- ═══ ADMIN: DASHBOARD ═══ -->
+      <div id="tab-admin-home" class="tab hidden" data-roles="admin">
+        <h2>Admin Dashboard</h2>
+        <p class="sub" id="admin-dash-sub">System Administrator · — · Club portal overview</p>
+        <div class="metrics metrics-4">
+          <div class="metric">
+            <div class="metric-n" id="admin-m-users">0</div>
+            <div class="metric-l">Total Users</div>
+          </div>
+          <div class="metric">
+            <div class="metric-n" id="admin-m-events">0</div>
+            <div class="metric-l">Active Events</div>
+          </div>
+          <div class="metric">
+            <div class="metric-n" id="admin-m-pending">0</div>
+            <div class="metric-l">Pending Approvals</div>
+          </div>
+          <div class="metric">
+            <div class="metric-n" id="admin-m-members">0</div>
+            <div class="metric-l">Club Members</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Recent Activity</div>
+          <div id="admin-activity-list"></div>
+        </div>
+      </div>
+
+      <!-- ═══ ADMIN: ALL REGISTRATIONS ═══ -->
+      <div id="tab-registrations" class="tab hidden" data-roles="admin">
+        <h2>All Registrations</h2>
+        <p class="sub">Manage registration requests across all club events</p>
+        <div id="admin-reg-alert" class="alert hidden"></div>
+        <div class="card">
+          <div class="card-title">Registration Queue</div>
+          <div id="admin-reg-list"></div>
+        </div>
+      </div>
+
+      <!-- ═══ ADMIN: MANAGE EVENTS ═══ -->
+      <div id="tab-manage-events" class="tab hidden" data-roles="admin">
+        <h2>Manage Events</h2>
+        <p class="sub">Create and manage all club events</p>
+        <div id="admin-event-alert" class="alert hidden"></div>
+        <div class="card">
+          <div class="card-title">Create New Event</div>
+          <div class="field-row">
+            <div class="field"><label>Event Name</label><input type="text" id="new-event-name" placeholder="e.g. Tech Talk 2026"></div>
+            <div class="field"><label>Event Code</label><input type="text" id="new-event-code" placeholder="EVT-2026-004"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Date</label><input type="text" id="new-event-date" placeholder="e.g. 20 Aug 2026"></div>
+            <div class="field"><label>Fee (RM)</label><input type="number" id="new-event-fee" placeholder="0" min="0" value="0"></div>
+          </div>
+          <div class="field">
+            <label>Assigned Advisor (Lecturer)</label>
+            <select id="new-event-advisor"></select>
+          </div>
+          <button class="btn btn-primary" onclick="createEvent()"><i class="ti ti-plus"></i> Add Event</button>
+        </div>
+        <div class="card">
+          <div class="card-title">All Events</div>
+          <div id="admin-events-list"></div>
+        </div>
+      </div>
+
+      <!-- ═══ ADMIN: USERS ═══ -->
+      <div id="tab-users" class="tab hidden" data-roles="admin">
+        <h2>User Management</h2>
+        <p class="sub">View all registered portal users</p>
+        <div id="admin-user-alert" class="alert hidden"></div>
+        <div class="card">
+          <div class="card-title">Add New User</div>
+          <div class="field-row">
+            <div class="field"><label>User ID</label><input type="text" id="new-user-id" placeholder="e.g. 52213XXXXXXX / LEC00XXX"></div>
+            <div class="field"><label>Full Name</label><input type="text" id="new-user-name" placeholder="e.g. Nur Aisyah"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Email</label><input type="email" id="new-user-email" placeholder="email@unikl.edu.my"></div>
+            <div class="field"><label>Phone</label><input type="text" id="new-user-phone" placeholder="+60 1X-XXX XXXX"></div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Role</label>
+              <select id="new-user-role" onchange="onAdminUserRoleChange()">
+                <option value="student">Student</option>
+                <option value="lecturer">Lecturer</option>
+              </select>
+            </div>
+            <div class="field">
+              <label id="new-user-academic-label">Programme</label>
+              <select id="new-user-programme">
+                <option>Bachelor of IT (Hons)</option>
+                <option>Bachelor of CS (Hons)</option>
+                <option>Bachelor of SE (Hons)</option>
+                <option>Foundation &amp; Fundamental Computing</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Temporary Password</label>
+            <input type="password" id="new-user-password" placeholder="Min. 6 characters">
+          </div>
+          <button class="btn btn-primary" onclick="createUser()"><i class="ti ti-user-plus"></i> Add User</button>
+        </div>
+        <div class="card">
+          <div class="card-title">All Users</div>
+          <div class="table-wrap">
+            <table class="data-table" id="users-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Club Role</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SHARED: PROFILE ═══ -->
+      <div id="tab-profile" class="tab hidden" data-roles="student lecturer admin">
+        <h2>My Profile</h2>
+        <p class="sub">View and manage your account information</p>
+
+        <div id="profile-view">
+          <div class="profile-header">
+            <div class="big-avatar" id="prof-avatar">AA</div>
+            <div>
+              <div class="prof-name" id="prof-name">—</div>
+              <div class="prof-id" id="prof-id">—</div>
+              <span class="role-badge" id="prof-role">—</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Personal Information</div>
+            <div class="info-grid">
+              <div class="info-item"><label>Full Name</label><div id="pv-name">—</div></div>
+              <div class="info-item"><label>Student / Staff ID</label><div id="pv-id">—</div></div>
+              <div class="info-item"><label>Email</label><div id="pv-email">—</div></div>
+              <div class="info-item"><label>Phone</label><div id="pv-phone">—</div></div>
+              <div class="info-item"><label id="pv-academic-label">Programme</label><div id="pv-programme">—</div></div>
+              <div class="info-item"><label>Club Role</label><div id="pv-clubrole">—</div></div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" onclick="editProfile()"><i class="ti ti-edit"></i> Edit Profile</button>
+              <button class="btn btn-outline" onclick="openModal()"><i class="ti ti-lock"></i> Change Password</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="profile-edit" class="hidden">
+          <div class="card">
+            <div class="card-title">Edit Profile</div>
+            <div id="edit-alert" class="alert hidden"></div>
+            <div class="field"><label>Full Name</label><input type="text" id="edit-name"></div>
+            <div class="field-row">
+              <div class="field"><label>Email</label><input type="email" id="edit-email"></div>
+              <div class="field"><label>Phone</label><input type="text" id="edit-phone"></div>
+            </div>
+            <div class="field">
+              <label id="edit-academic-label">Programme</label>
+              <select id="edit-programme">
+                <option>Bachelor of IT (Hons)</option>
+                <option>Bachelor of CS (Hons)</option>
+                <option>Bachelor of SE (Hons)</option>
+                <option>Foundation &amp; Fundamental Computing</option>
+              </select>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" onclick="saveProfile()"><i class="ti ti-check"></i> Save Changes</button>
+              <button class="btn btn-outline" onclick="cancelEdit()">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ PASSWORD MODAL -->
+<div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal()">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <strong>Change Password</strong>
+      <button class="modal-close" onclick="closeModal()"><i class="ti ti-x"></i></button>
+    </div>
+    <div id="modal-alert" class="alert hidden"></div>
+    <div class="field"><label>Current Password</label><input type="password" id="m-curr" placeholder="Current password"></div>
+    <div class="field"><label>New Password</label><input type="password" id="m-new" placeholder="Min. 6 characters"></div>
+    <div class="field"><label>Confirm New Password</label><input type="password" id="m-new2" placeholder="Repeat new password"></div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="submitPasswordChange()"><i class="ti ti-check"></i> Save Password</button>
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
